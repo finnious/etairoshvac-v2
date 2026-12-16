@@ -18,7 +18,7 @@ const featured = projects.slice(0, 5);
 ---
 <Base title="Etairos HVAC">
   <!-- HERO -->
-  <section class="relative min-h-[640px] md:min-h-[720px] flex items-end bg-ink text-white overflow-hidden" id="hero">
+  <section class="relative min-h-[640px] md:min-h-[720px] flex items-end bg-ink text-white overflow-hidden pt-24" id="hero">
     {heroSlides.map((s, i) => (
       <img src={s} alt="" class:list={['hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-[1500ms]', i === 1 ? 'opacity-100' : 'opacity-0']} loading={i === 1 ? 'eager' : 'lazy'} fetchpriority={i === 1 ? 'high' : 'auto'} />
     ))}
