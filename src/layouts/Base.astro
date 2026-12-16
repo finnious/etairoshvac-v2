@@ -1,0 +1,133 @@
+---
+import '../styles/global.css';
+import { site, mainNav, footerNav, locations, tel } from '../data/site';
+
+interface Props { title: string; description?: string; }
+const { title, description = 'Etairos HVAC® — the Mid-South’s largest HVAC manufacturers’ representative. Equipment sales, parts & wholesale, and factory-trained service for commercial, institutional and industrial buildings.' } = Astro.props;
+const fullTitle = title === 'Etairos HVAC' ? 'Etairos HVAC® | Commercial HVAC Equipment, Parts & Service — Memphis & Jackson' : `${title} | Etairos HVAC®`;
+const path = Astro.url.pathname;
+const navItems = mainNav.filter((n) => n.href !== '/aaonselection/');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HVACBusiness',
+  name: 'Etairos HVAC',
+  url: site.url,
+  logo: new URL(site.logo, site.url).href,
+  telephone: '+1-901-345-6100',
+  sameAs: [site.facebook, site.linkedin],
+  address: { '@type': 'PostalAddress', streetAddress: '5366 Crestview Rd', addressLocality: 'Memphis', addressRegion: 'TN', postalCode: '38134', addressCountry: 'US' },
+  department: [{ '@type': 'HVACBusiness', name: 'Etairos HVAC – Mississippi', telephone: '+1-601-391-3535', address: { '@type': 'PostalAddress', streetAddress: '115 Lone Wolf Dr', addressLocality: 'Madison', addressRegion: 'MS', postalCode: '39110', addressCountry: 'US' } }],
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(path, site.url)} />
+  <link rel="icon" href="/images/cropped-favicon-16x16-1-270x270.png" />
+  <meta name="theme-color" content="#0c3b5d" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL('/images/Crane-s2.webp', site.url)} />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased" id="top">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
+
+  <!-- utility bar -->
+  <div class="bg-ink text-slate-300 text-xs">
+    <div class="max-w-7xl mx-auto px-5 h-9 flex items-center justify-between gap-4">
+      <a href="/new-location/" class="hover:text-white truncate"><span class="text-flame font-semibold">We’ve moved →</span> 5366 Crestview Rd, Memphis</a>
+      <div class="hidden sm:flex items-center gap-5">
+        <a href={tel('901.345.6100')} class="hover:text-white">Equipment 901.345.6100</a>
+        <a href={tel('901.373.5100')} class="hover:text-white">Parts 901.373.5100</a>
+        <a href={tel('601.391.3535')} class="hover:text-white">MS 601.391.3535</a>
+      </div>
+    </div>
+  </div>
+
+  <header id="site-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 transition-shadow">
+    <div class="max-w-7xl mx-auto px-5 h-20 flex items-center gap-6">
+      <a href="/" class="flex items-center gap-3 shrink-0">
+        <img src={site.logo} alt="Etairos HVAC" width="56" height="56" class="h-14 w-auto" />
+        <span class="hidden md:block leading-none">
+          <span class="block font-display font-bold text-2xl text-navy tracking-wide">ETAIROS HVAC<sup class="text-xs">®</sup></span>
+          <span class="block text-[11px] uppercase tracking-[.2em] text-steel mt-1">Sustainable Outcomes</span>
+        </span>
+      </a>
+      <nav class="hidden xl:flex items-center gap-7 ml-auto text-[15px] font-medium">
+        {navItems.map((n) => (
+          <a href={n.href} class:list={['relative py-2 hover:text-navy', path.startsWith(n.href) ? 'text-navy after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-0.5 after:bg-flame' : 'text-slate-600']}>{n.label}</a>
+        ))}
+      </nav>
+      <a href="/contact-us/" class="btn btn-primary hidden xl:inline-flex text-sm">Contact Us</a>
+      <button id="menu-btn" class="xl:hidden ml-auto p-2 text-navy" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden xl:hidden border-t border-slate-200 bg-white">
+      {mainNav.map((n) => <a href={n.href} class="block px-6 py-4 font-medium text-navy border-b border-slate-100">{n.label}</a>)}
+      <div class="p-5 grid gap-3">
+        <a href="/contact-us/" class="btn btn-primary justify-center">Contact Us</a>
+        <a href={tel('901.345.6100')} class="btn btn-navy justify-center">Call 901.345.6100</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="bg-ink text-slate-300">
+    <div class="max-w-7xl mx-auto px-5 py-16 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <img src={site.logo} alt="Etairos HVAC" class="h-16 w-auto bg-white rounded-md p-1.5 mb-5" loading="lazy" />
+        <p class="text-sm leading-relaxed">We customize high-performance, economical, sustainable HVAC systems for designers, builders and owners.</p>
+        <div class="flex gap-3 mt-5">
+          <a href={site.facebook} target="_blank" rel="noopener" aria-label="Facebook" class="w-10 h-10 rounded-full border border-white/20 grid place-items-center hover:bg-white/10">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.9.6-1 1-1h3V2h-4c-3.3 0-4 2.5-4 4v3H7v4h3v9h4v-9h3.5l.5-4z"/></svg>
+          </a>
+          <a href={site.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" class="w-10 h-10 rounded-full border border-white/20 grid place-items-center hover:bg-white/10">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.84-2.05 3.8-2.05 4.05 0 4.85 2.6 4.85 6V21h-4v-5c0-1.2 0-2.75-1.7-2.75s-1.95 1.3-1.95 2.65V21h-4z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3 class="eyebrow !text-sky mb-4">Memphis, TN — HQ</h3>
+        <p class="text-sm leading-relaxed text-white">{locations.memphis.street}<br />{locations.memphis.cityLine}</p>
+        <p class="text-sm mt-3 leading-relaxed">Equipment <a class="text-white hover:underline" href={tel('901.345.6100')}>901.345.6100</a><br />Parts &amp; Wholesale <a class="text-white hover:underline" href={tel('901.373.5100')}>901.373.5100</a></p>
+        <a href={site.directions} target="_blank" rel="noopener" class="inline-block text-sm text-flame font-semibold mt-3">Get Directions →</a>
+      </div>
+      <div>
+        <h3 class="eyebrow !text-sky mb-4">Madison, MS</h3>
+        <p class="text-sm leading-relaxed text-white">{locations.mississippi.street}<br />{locations.mississippi.cityLine}</p>
+        <p class="text-sm mt-3">Mississippi <a class="text-white hover:underline" href={tel('601.391.3535')}>601.391.3535</a></p>
+      </div>
+      <div>
+        <h3 class="eyebrow !text-sky mb-4">Explore</h3>
+        <ul class="grid gap-2 text-sm">
+          {[...footerNav.filter((n) => n.href !== '/' && n.href !== '/privacy-policy/'), { label: 'Service', href: '/service/' }, { label: 'AAON Selection', href: '/aaonselection/' }].map((n) => <li><a href={n.href} class="hover:text-white">{n.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-5 py-6 text-xs flex flex-col sm:flex-row justify-between gap-2">
+        <p>© {new Date().getFullYear()} Etairos HVAC<sup>®</sup>. All Rights Reserved.</p>
+        <a href="/privacy-policy/" class="hover:text-white">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const b = document.getElementById('menu-btn');
+    const m = document.getElementById('mobile-menu');
+    b?.addEventListener('click', () => { const hidden = m!.classList.toggle('hidden'); b.setAttribute('aria-expanded', String(!hidden)); });
+    const h = document.getElementById('site-header');
+    addEventListener('scroll', () => h?.classList.toggle('shadow-md', scrollY > 10), { passive: true });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Form from '../components/Form.astro';
+import { site, partsList, partsContacts, yorkBenefits, tel } from '../data/site';
+---
+<Base title="Parts & Wholesale" description="Genuine YORK® replacement parts and a fully stocked HVAC parts & wholesale counter — Memphis, TN and Madison, MS. Reserve online, pick up in store, or have it delivered.">
+  <PageHero title="Parts & Wholesale" eyebrow="Fully stocked · Ready when you are" lead="When something breaks, malfunctions, or wears out and you need it fixed fast, call or stop by Etairos HVAC® to pick up the part or product you need or have it shipped to your business or job site.">
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#reserve" class="btn btn-primary">Reserve a Part</a>
+      <a href={tel('901.373.5100')} class="btn btn-ghost">Call 901.373.5100</a>
+    </div>
+  </PageHero>
+
+  <div class="bg-flame text-white">
+    <div class="max-w-7xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+      <p><strong>WE’VE MOVED —</strong> now at 5366 Crestview Rd., Memphis, TN 38134. Now sharing space with Air Components.</p>
+      <a href={site.directions} target="_blank" rel="noopener" class="font-semibold underline">Get Directions →</a>
+    </div>
+  </div>
+
+  <!-- YORK -->
+  <section class="max-w-7xl mx-auto px-5 py-20 grid lg:grid-cols-2 gap-14 items-start">
+    <div class="prose-v2">
+      <p class="eyebrow mb-2">Johnson Controls partnership</p>
+      <h2 class="!mt-0 !text-4xl md:!text-5xl">Upgrade Your HVAC System with Genuine YORK® Replacement Parts</h2>
+      <p>At Etairos, we’re excited to announce our expanded inventory of industry-leading YORK® HVAC replacement parts! This strategic partnership with Johnson Controls allows us to offer a comprehensive selection of genuine YORK® parts to keep your building’s HVAC system running smoothly and efficiently.</p>
+      <h3>Unmatched Quality &amp; Reliability You Can Trust</h3>
+      <p>Experience the superior performance and durability of genuine YORK® replacement parts. From chiller components and part kits to motors, compressors, and essential system components like oil, bearings, seals, and coolant, we have everything you need to maintain your YORK® system at peak performance.</p>
+      <h3>Don’t Settle for Less – Choose Genuine YORK® Replacement Parts</h3>
+      <p>Whether you’re a building owner or an HVAC contractor, Etairos is your one-stop shop for all your YORK® replacement part needs. We offer competitive pricing, fast turnaround times, and exceptional customer service to ensure your complete satisfaction.</p>
+    </div>
+    <div>
+      <p class="font-semibold text-navy mb-4">Benefits of Choosing Etairos for Your YORK® Replacement Parts:</p>
+      <div class="grid sm:grid-cols-2 gap-4">
+        {yorkBenefits.map(([t, d]) => (
+          <div class="reveal rounded-xl bg-ice p-6">
+            <p class="font-semibold text-navy">{t}</p>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">{d}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-6 rounded-xl bg-navy text-white p-6">
+        <p class="font-semibold">Call Your Favorite Aftermarket Parts Sales Professional Today!</p>
+        <p class="text-sm text-slate-300 mt-2">Ready to experience the difference genuine YORK® replacement parts can make? Contact Etairos today to discuss your specific needs and find the perfect parts to optimize your building’s HVAC system performance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK -->
+  <section class="bg-ice">
+    <div class="max-w-7xl mx-auto px-5 py-20">
+      <p class="eyebrow mb-2">On the shelf</p>
+      <h2 class="h-display text-4xl md:text-5xl text-navy max-w-3xl">Our staff members ready to help you with anything your job requires</h2>
+      <ul class="mt-10 flex flex-wrap gap-3">
+        {partsList.map((p) => <li class="rounded-full bg-white border border-slate-200 px-5 py-2.5 font-medium text-navy">{p}</li>)}
+      </ul>
+      <p class="mt-6 text-slate-600">In addition to all of these you will find everything you would expect to find at an hvac supply house.</p>
+    </div>
+  </section>
+
+  <!-- RESERVE + CONTACTS -->
+  <section class="max-w-7xl mx-auto px-5 py-20 grid lg:grid-cols-[1.3fr_1fr] gap-12" id="reserve">
+    <div class="rounded-2xl border border-slate-200 p-8 md:p-10 shadow-sm">
+      <p class="eyebrow mb-2">Reserve a part</p>
+      <h2 class="h-display text-4xl text-navy">Order online, pick-up in store or have us deliver.</h2>
+      <div class="mt-8"><Form formName="reserve-part" showLocation submitLabel="Reserve Part" messageLabel="Part number(s) / description" /></div>
+    </div>
+    <div class="space-y-6">
+      <div class="rounded-2xl bg-navy text-white p-8">
+        <p class="eyebrow !text-sky mb-2">Memphis, Arkansas and North Mississippi</p>
+        <p class="text-slate-300 text-sm mb-6">5366 Crestview Rd, Memphis, TN 38134</p>
+        <dl class="space-y-5">
+          {partsContacts.memphis.map((g) => (
+            <div>
+              <dt class="text-xs uppercase tracking-wider text-slate-400">{g.dept}</dt>
+              {g.people.map((p) => <dd class="mt-1 flex justify-between gap-4"><span>{p.name}</span><a href={tel(p.phone)} class="font-semibold hover:underline whitespace-nowrap">{p.phone}</a></dd>)}
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="rounded-2xl bg-ice p-8">
+        <p class="eyebrow mb-2">Greater Jackson, Mississippi area</p>
+        <p class="text-slate-600 text-sm mb-4">115 Lone Wolf Dr. Madison, MS 39110</p>
+        {partsContacts.jackson.map((p) => <p class="flex justify-between gap-4 text-navy"><span>{p.name}</span><a href={tel(p.phone)} class="font-semibold whitespace-nowrap">{p.phone}</a></p>)}
+      </div>
+    </div>
+  </section>
+</Base>

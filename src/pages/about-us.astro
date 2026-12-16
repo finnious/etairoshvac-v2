@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { about, pageHero } from '../data/site';
+const timeline = [
+  ['150+ yrs', 'Gorham/Schaffler, Inc. and Mills Wilson George — the two oldest rep firms in Memphis'],
+  ['Sept 2020', 'Merger creates Etairos HVAC®'],
+  ['Months later', 'Delta Thermal Solutions, the oldest HVAC rep firm in the Jackson/Madison, Mississippi market, joins the team'],
+  ['March 2026', 'Memphis operations consolidated at 5366 Crestview Rd'],
+];
+---
+<Base title="About" description="Founded in 2020 through the merger of Memphis’ two oldest rep firms, Etairos HVAC® is the Mid-South’s largest HVAC manufacturers’ representative.">
+  <PageHero title="About Etairos HVAC®" eyebrow="Your trusted partner" image={pageHero.about} lead="The Mid-south’s largest manufacturers’ representative, specializing in the sales, service, and integration of equipment, components and aftermarket parts." />
+
+  <section class="max-w-7xl mx-auto px-5 py-20 grid lg:grid-cols-[1.4fr_1fr] gap-14">
+    <div class="prose-v2">
+      {about.paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+    <aside class="space-y-6">
+      <div class="rounded-xl bg-navy text-white p-8">
+        <p class="eyebrow !text-sky mb-2">Core Purpose</p>
+        <p class="text-xl leading-snug">{about.corePurpose}</p>
+      </div>
+      <div class="rounded-xl bg-ice p-8">
+        <p class="eyebrow mb-2">Value Proposition</p>
+        <p class="text-slate-700 leading-relaxed">{about.valueProp}</p>
+      </div>
+      <img src={about.sideImage} alt="Memphis International Airport" class="rounded-xl w-full h-auto" loading="lazy" />
+    </aside>
+  </section>
+
+  <section class="bg-ice">
+    <div class="max-w-7xl mx-auto px-5 py-20">
+      <p class="eyebrow mb-2">Our history</p>
+      <h2 class="h-display text-4xl md:text-5xl text-navy mb-10">Nearly two centuries of experience</h2>
+      <ol class="grid md:grid-cols-4 gap-6">
+        {timeline.map(([d, t]) => (
+          <li class="reveal border-t-4 border-flame bg-white rounded-b-xl p-6">
+            <p class="h-display text-3xl text-navy">{d}</p>
+            <p class="text-slate-600 mt-2 text-sm leading-relaxed">{t}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-5 py-20 text-center">
+    <img src="/images/ETAIROS-Logo-color.webp" alt="Etairos fire-breathing polar bear logo" class="h-28 w-auto mx-auto mb-6" loading="lazy" />
+    <p class="eyebrow mb-3">What “Etairos” means</p>
+    <p class="text-2xl md:text-3xl text-navy leading-snug">{about.paragraphs[3]}</p>
+  </section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { home, heroSlides, manufacturers, projects, about, site } from '../data/site';
+
+const stats = [
+  ['30+', 'premier manufacturers represented'],
+  ['17', 'degreed engineers'],
+  ['150+', 'years of combined rep-firm history'],
+  ['10', 'past ASHRAE chapter presidents'],
+];
+const icons = {
+  Equipment: 'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6',
+  'Parts & Wholesale': 'M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8',
+  Service: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z',
+} as Record<string, string>;
+const featured = projects.slice(0, 5);
+---
+<Base title="Etairos HVAC">
+  <!-- HERO -->
+  <section class="relative min-h-[640px] md:min-h-[720px] flex items-end bg-ink text-white overflow-hidden" id="hero">
+    {heroSlides.map((s, i) => (
+      <img src={s} alt="" class:list={['hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-[1500ms]', i === 1 ? 'opacity-100' : 'opacity-0']} loading={i === 1 ? 'eager' : 'lazy'} fetchpriority={i === 1 ? 'high' : 'auto'} />
+    ))}
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20"></div>
+    <div class="relative max-w-7xl mx-auto px-5 pb-16 md:pb-24 w-full">
+      <p class="eyebrow mb-4">Etairos HVAC® · Sustainable Outcomes</p>
+      <h1 class="h-display text-5xl sm:text-6xl lg:text-[5.5rem] max-w-5xl">We customize high-performance, economical, sustainable mechanical systems<span class="text-sky"> for designers, builders and owners.</span></h1>
+      <p class="mt-6 max-w-2xl text-lg text-slate-300">{home.intro[0]}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/equipment/" class="btn btn-primary">Explore Equipment</a>
+        <a href="/parts-wholesale/#reserve" class="btn btn-ghost">Reserve a Part</a>
+        <a href="/service/" class="btn btn-ghost">Request Service</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="bg-navy text-white">
+    <div class="max-w-7xl mx-auto px-5 grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/10">
+      {stats.map(([n, l]) => (
+        <div class="py-8 px-5">
+          <p class="h-display text-5xl text-white">{n}</p>
+          <p class="text-sm text-slate-300 mt-1">{l}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- INTRO + SERVICES -->
+  <section class="max-w-7xl mx-auto px-5 py-20 md:py-28">
+    <div class="grid lg:grid-cols-[1fr_1.2fr] gap-12 items-start reveal">
+      <div>
+        <p class="eyebrow mb-3">Who we are</p>
+        <h2 class="h-display text-4xl md:text-6xl text-navy">The Mid-South’s largest manufacturers’ representative</h2>
+      </div>
+      <div class="text-lg text-slate-600 leading-relaxed space-y-5">
+        <p>{home.intro[1]}</p>
+        <p>{home.intro[2]}</p>
+        <a href="/about-us/" class="inline-block font-semibold text-navy underline underline-offset-4">About Etairos →</a>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mt-16">
+      {home.services.map((s) => (
+        <a href={s.href} class="reveal group rounded-xl border border-slate-200 p-8 hover:border-navy hover:shadow-xl transition bg-white">
+          <span class="w-12 h-12 rounded-lg bg-ice text-navy grid place-items-center group-hover:bg-navy group-hover:text-white transition">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={icons[s.title]} /></svg>
+          </span>
+          <h3 class="h-display text-3xl text-navy mt-6">{s.title}</h3>
+          <p class="text-slate-600 mt-3 leading-relaxed">{s.body}</p>
+          <span class="inline-block mt-5 font-semibold text-flame">Learn more →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- MANUFACTURER MARQUEE -->
+  <section class="bg-ice py-14 overflow-hidden" aria-label="Manufacturers we represent">
+    <div class="max-w-7xl mx-auto px-5 flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="eyebrow mb-2">Line card</p>
+        <h2 class="h-display text-4xl text-navy">Over 30 of the highest caliber manufacturers</h2>
+      </div>
+      <a href="/equipment/" class="font-semibold text-navy underline underline-offset-4">See every line →</a>
+    </div>
+    <div class="marquee flex gap-6 w-max">
+      {[...manufacturers, ...manufacturers].map((m, i) => (
+        <div class="w-44 h-24 shrink-0 rounded-lg bg-white grid place-items-center p-4 shadow-sm" aria-hidden={i >= manufacturers.length ? 'true' : undefined}>
+          <img src={`/images/${m.logo}`} alt={i < manufacturers.length ? m.name : ''} class="max-h-14 max-w-full object-contain grayscale hover:grayscale-0 transition" loading="lazy" />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="max-w-7xl mx-auto px-5 py-20 md:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="eyebrow mb-2">Featured projects</p>
+        <h2 class="h-display text-4xl md:text-5xl text-navy">Trusted across the Mid-South and beyond</h2>
+      </div>
+      <a href="/featured-projects/" class="btn btn-navy">View all projects</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {featured.map((p, i) => (
+        <figure class:list={['reveal group relative overflow-hidden rounded-xl bg-slate-200', i === 0 && 'lg:row-span-2']}>
+          <img src={`/images/${p.img}`} alt={p.name} class="w-full h-full min-h-64 object-cover group-hover:scale-105 transition duration-700" loading="lazy" />
+          <figcaption class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-ink/90 to-transparent text-white">
+            <p class="font-semibold">{p.name}</p>
+            <p class="text-sm text-slate-300">{p.place}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- VALUE PROP -->
+  <section class="relative bg-ink text-white overflow-hidden">
+    <img src={home.bannerImage} alt="" class="absolute inset-0 w-full h-full object-cover opacity-25" loading="lazy" />
+    <div class="relative max-w-5xl mx-auto px-5 py-24 text-center">
+      <p class="eyebrow mb-4">Our value proposition</p>
+      <blockquote class="text-2xl md:text-4xl font-light leading-snug">“{home.banner}.”</blockquote>
+      <p class="mt-8 text-slate-400 text-sm max-w-2xl mx-auto">Our company logo, the fire-breathing polar bear, symbolizes endurance, tenacity, and courage.</p>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section class="max-w-7xl mx-auto px-5 py-20 grid lg:grid-cols-2 gap-10 items-center">
+    <div class="reveal">
+      <p class="eyebrow mb-2">We’ve moved</p>
+      <h2 class="h-display text-4xl md:text-5xl text-navy">One roof for equipment, parts &amp; wholesale</h2>
+      <p class="mt-4 text-slate-600 leading-relaxed">Etairos HVAC is now operating from our new facility at 5366 Crestview Rd, Memphis, TN 38134 — with our Mississippi office unchanged in Madison.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href={site.directions} target="_blank" rel="noopener" class="btn btn-primary">Get Directions</a>
+        <a href="/new-location/" class="btn btn-navy">About the move</a>
+      </div>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-5 reveal">
+      <div class="rounded-xl border border-slate-200 p-6">
+        <p class="eyebrow !text-steel mb-2">Memphis, TN</p>
+        <p class="font-semibold text-navy">5366 Crestview Rd<br />Memphis, TN 38134</p>
+        <p class="text-sm text-slate-600 mt-3">Equipment <a href="tel:+19013456100" class="font-semibold text-navy">901.345.6100</a><br />Parts &amp; Wholesale <a href="tel:+19013735100" class="font-semibold text-navy">901.373.5100</a></p>
+      </div>
+      <div class="rounded-xl border border-slate-200 p-6">
+        <p class="eyebrow !text-steel mb-2">Madison, MS</p>
+        <p class="font-semibold text-navy">115 Lone Wolf Dr.<br />Madison, MS 39110</p>
+        <p class="text-sm text-slate-600 mt-3">Mississippi <a href="tel:+16013913535" class="font-semibold text-navy">601.391.3535</a></p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand body={about.corePurpose} />
+</Base>
+
+<style>
+  .marquee { animation: scroll 80s linear infinite; }
+  .marquee:hover { animation-play-state: paused; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } }
+</style>
+
+<script>
+  const s = [...document.querySelectorAll<HTMLElement>('#hero .hero-slide')];
+  let i = 1;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => { s[i].classList.replace('opacity-100', 'opacity-0'); i = (i + 1) % s.length; s[i].classList.replace('opacity-0', 'opacity-100'); }, 6000);
+  }
+</script>

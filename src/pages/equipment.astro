@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { manufacturers, lineCards, pageHero } from '../data/site';
+---
+<Base title="Equipment" description="Etairos HVAC represents over 30 premier HVAC manufacturers — AAON, LG, YORK/Johnson Controls, Raypak, Cambridge, Baltimore Aircoil and more.">
+  <PageHero title="Equipment" eyebrow="Our line card" image={pageHero.equipment} lead="With some of the most respected names in the industry such as AAON, LG, York, Raypack and Cambridge, the depth & breadth of our equipment offerings are second to none.">
+    <div class="mt-8 flex flex-wrap gap-3">
+      {lineCards.map((l) => <a href={l.href} target="_blank" class="btn btn-ghost text-sm">{l.label.replace('Download our ', '')} ↓</a>)}
+    </div>
+  </PageHero>
+
+  <section class="max-w-7xl mx-auto px-5 py-16">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+      <p class="text-slate-500 text-sm">Some manufacturers are market specific. <span id="count">{manufacturers.length}</span> lines shown.</p>
+      <label class="relative md:w-96">
+        <span class="sr-only">Search manufacturers or products</span>
+        <input id="mfr-search" type="search" placeholder="Search — e.g. chillers, boilers, AAON" class="w-full rounded-lg border border-slate-300 pl-11 pr-4 py-3 focus:border-navy focus:ring-2 focus:ring-sky/40 outline-none" />
+        <svg class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </label>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="mfr-grid">
+      {manufacturers.map((m) => (
+        <a href={m.url} target="_blank" rel="noopener" class="mfr group flex flex-col rounded-xl border border-slate-200 bg-white hover:border-navy hover:shadow-lg transition overflow-hidden" data-search={`${m.name} ${m.desc.join(' ')}`.toLowerCase()}>
+          <div class="h-32 grid place-items-center p-6 bg-white border-b border-slate-100">
+            <img src={`/images/${m.logo}`} alt={`${m.name} logo`} class="max-h-16 max-w-[80%] object-contain" loading="lazy" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h2 class="font-semibold text-navy">{m.name}</h2>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed flex-1">{m.desc.join(' ')}</p>
+            <span class="text-xs font-semibold text-flame mt-4 opacity-0 group-hover:opacity-100 transition">Visit manufacturer ↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p id="no-results" class="hidden text-center text-slate-500 py-16">No lines match that search. <a href="/contact-us/" class="underline text-navy">Ask our team</a> — we likely still have a solution.</p>
+  </section>
+  <CtaBand heading="Need help with a selection?" body="Our specialty products fulfill the unique or specific requirements of most commercial buildings." />
+</Base>
+<script>
+  const q = document.getElementById('mfr-search') as HTMLInputElement;
+  const cards = [...document.querySelectorAll<HTMLElement>('.mfr')];
+  q?.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    let n = 0;
+    cards.forEach((c) => { const show = !v || c.dataset.search!.includes(v); c.hidden = !show; if (show) n++; });
+    document.getElementById('count')!.textContent = String(n);
+    document.getElementById('no-results')!.classList.toggle('hidden', n > 0);
+  });
+</script>

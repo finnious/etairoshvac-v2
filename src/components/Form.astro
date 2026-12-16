@@ -1,0 +1,30 @@
+---
+// Posts to PUBLIC_FORM_ENDPOINT (Cloudflare Worker / CRM webhook) — not wired yet.
+interface Props { formName: string; submitLabel?: string; showLocation?: boolean; showPhone?: boolean; messageLabel?: string; showDept?: boolean; }
+const { formName, submitLabel = 'Send Message', showLocation = false, showPhone = true, messageLabel = 'Your Message', showDept = false } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '#';
+const field = 'mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-navy focus:ring-2 focus:ring-sky/40 outline-none';
+---
+<form action={endpoint} method="post" class="grid sm:grid-cols-2 gap-4 text-sm" data-form={formName}>
+  <input type="hidden" name="form" value={formName} />
+  <label class="block font-medium text-slate-700">Name *<input required name="name" autocomplete="name" class={field} /></label>
+  <label class="block font-medium text-slate-700">Email *<input required type="email" name="email" autocomplete="email" class={field} /></label>
+  {showPhone && <label class="block font-medium text-slate-700">Phone<input type="tel" name="phone" autocomplete="tel" class={field} /></label>}
+  <label class="block font-medium text-slate-700">Company<input name="company" autocomplete="organization" class={field} /></label>
+  {showDept && (
+    <label class="block font-medium text-slate-700 sm:col-span-2">Department
+      <select name="department" class={field}><option>Equipment</option><option>Parts &amp; Wholesale</option><option>Service</option></select>
+    </label>
+  )}
+  {showLocation && (
+    <fieldset class="sm:col-span-2"><legend class="font-medium text-slate-700">Location for pickup</legend>
+      <div class="flex flex-wrap gap-3 mt-2">
+        {['Memphis, TN', 'Jackson, MS', 'Little Rock AR'].map((l, i) => (
+          <label class="flex items-center gap-2 rounded-md border border-slate-300 px-3 py-2 cursor-pointer has-[:checked]:border-navy has-[:checked]:bg-ice"><input type="radio" name="location" value={l} checked={i === 0} class="accent-navy" /> {l}</label>
+        ))}
+      </div>
+    </fieldset>
+  )}
+  <label class="block font-medium text-slate-700 sm:col-span-2">{messageLabel}<textarea name="message" rows="5" class={field}></textarea></label>
+  <div class="sm:col-span-2"><button class="btn btn-primary">{submitLabel}</button></div>
+</form>

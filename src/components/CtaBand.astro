@@ -1,0 +1,17 @@
+---
+import { tel } from '../data/site';
+interface Props { heading?: string; body?: string; }
+const { heading = 'Partner with Etairos HVAC®', body = 'Etairos means a partner in Biblical Greek and that is just what we strive to be in every interaction.' } = Astro.props;
+---
+<section class="bg-navy text-white">
+  <div class="max-w-7xl mx-auto px-5 py-16 grid md:grid-cols-[1fr_auto] gap-8 items-center">
+    <div>
+      <h2 class="h-display text-4xl md:text-5xl">{heading}</h2>
+      <p class="mt-3 text-slate-300 max-w-2xl">{body}</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="/contact-us/" class="btn btn-primary">Contact Us</a>
+      <a href={tel('901.345.6100')} class="btn btn-ghost">Call 901.345.6100</a>
+    </div>
+  </div>
+</section>

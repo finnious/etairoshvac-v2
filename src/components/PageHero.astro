@@ -1,0 +1,16 @@
+---
+import { pageHero } from '../data/site';
+interface Props { title: string; eyebrow?: string; lead?: string; image?: string; }
+const { title, eyebrow, lead, image = pageHero.default } = Astro.props;
+---
+<section class="relative overflow-hidden bg-ink text-white">
+  <img src={image} alt="" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+  <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/30"></div>
+  <div class="relative max-w-7xl mx-auto px-5 py-20 md:py-28">
+    <nav class="text-xs text-slate-400 mb-5" aria-label="Breadcrumb"><a href="/" class="hover:text-white">Home</a> <span class="mx-1">/</span> <span class="text-slate-200">{title}</span></nav>
+    {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
+    <h1 class="h-display text-5xl md:text-7xl max-w-4xl">{title}</h1>
+    {lead && <p class="mt-6 max-w-2xl text-lg text-slate-300 leading-relaxed">{lead}</p>}
+    <slot />
+  </div>
+</section>

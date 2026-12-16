@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Form from '../components/Form.astro';
+import { site, tel } from '../data/site';
+const depts = [
+  { t: 'Equipment', d: 'Selection, quotes and project support', p: '901.345.6100' },
+  { t: 'Parts & Wholesale', d: 'Counter, reservations and delivery', p: '901.373.5100', href: '/parts-wholesale/' },
+  { t: 'Service', d: 'Start-up, maintenance and repair', p: '901.345.6100', href: '/service/' },
+  { t: 'Mississippi Office', d: 'Greater Jackson / Madison area', p: '601.391.3535' },
+];
+---
+<Base title="Contact Us" description="Contact Etairos HVAC — 5366 Crestview Rd, Memphis, TN 38134 (901.345.6100) and 115 ‘A’ Lone Wolf Dr, Madison, MS 39110 (601.391.3535).">
+  <PageHero title="Contact Us" eyebrow="We look forward to being of service to you" lead="We believe that personal attention to our clients and potential clients in central to our success. Please give us a call at a number below and we’ll be happy to help any way we can." />
+
+  <section class="max-w-7xl mx-auto px-5 -mt-10 relative grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    {depts.map((d) => (
+      <div class="rounded-xl bg-white border border-slate-200 shadow-lg p-6">
+        <p class="font-semibold text-navy">{d.t}</p>
+        <p class="text-sm text-slate-500 mt-1">{d.d}</p>
+        <a href={tel(d.p)} class="block h-display text-3xl text-navy mt-4 hover:text-flame">{d.p}</a>
+        {d.href && <a href={d.href} class="text-sm font-semibold text-flame mt-2 inline-block">Contact our {d.t} Department →</a>}
+      </div>
+    ))}
+  </section>
+
+  <section class="max-w-7xl mx-auto px-5 py-20 grid lg:grid-cols-[1.3fr_1fr] gap-12">
+    <div class="rounded-2xl border border-slate-200 p-8 md:p-10">
+      <h2 class="h-display text-4xl text-navy mb-8">Send us a message</h2>
+      <Form formName="contact" showDept />
+    </div>
+    <div class="space-y-6">
+      <div class="rounded-2xl bg-navy text-white p-8">
+        <p class="eyebrow !text-sky mb-2">Memphis Headquarters</p>
+        <p class="text-lg">5366 Crestview Rd<br />Memphis, TN 38134</p>
+        <p class="text-sm text-slate-300 mt-3">We recently moved. <a href="/new-location/" class="underline text-white">Learn more about our new Memphis headquarters.</a></p>
+        <a href={site.directions} target="_blank" rel="noopener" class="btn btn-primary mt-5 text-sm">Get Directions</a>
+      </div>
+      <div class="rounded-2xl bg-ice p-8">
+        <p class="eyebrow mb-2">Mississippi</p>
+        <p class="text-lg text-navy">115 ‘A’ Lone Wolf Dr.<br />Madison, MS 39110</p>
+      </div>
+      <iframe title="Map to Etairos HVAC Memphis" class="w-full h-64 rounded-2xl border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=5366+Crestview+Rd,+Memphis,+TN+38134&output=embed"></iframe>
+    </div>
+  </section>
+</Base>
