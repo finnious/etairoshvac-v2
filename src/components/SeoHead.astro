@@ -1,0 +1,36 @@
+---
+// Shared SEO tags: description, canonical, Open Graph, Twitter, JSON-LD (org + breadcrumbs).
+import { seo, orgSchema } from '../data/seo';
+interface Props { title: string; description?: string; image?: string; }
+const SITE = 'https://www.etairoshvac.com';
+const path = Astro.url.pathname;
+const entry = seo[path] ?? seo['/'];
+const description = Astro.props.description ?? entry.description;
+const image = new URL(Astro.props.image ?? '/images/Crane-s2.webp', SITE).href;
+const canonical = new URL(path, SITE).href;
+const breadcrumbs = path === '/' || path.startsWith('/404') ? null : {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+    { '@type': 'ListItem', position: 2, name: entry.crumb ?? Astro.props.title, item: canonical },
+  ],
+};
+---
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={path.startsWith('/404') ? 'noindex' : 'index, follow, max-image-preview:large'} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta property="og:site_name" content="Etairos HVAC" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={Astro.props.title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={Astro.props.title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+{path === '/' && <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />}
+{breadcrumbs && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />}

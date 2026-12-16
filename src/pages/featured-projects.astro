@@ -5,7 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { projects, pageHero } from '../data/site';
 const states = [...new Set(projects.map((p) => p.place.split(', ')[1]))];
 ---
-<Base title="Featured Projects" description="Featured commercial HVAC projects by Etairos HVAC — Memphis International Airport, Crystal Bridges, Guesthouse at Graceland, NEA Baptist Hospital and more.">
+<Base title="Featured Projects">
   <PageHero title="Featured Projects" eyebrow="Our work" image={pageHero.projects} />
   <section class="max-w-7xl mx-auto px-5 py-16">
     <div class="flex flex-wrap gap-2 mb-10" role="group" aria-label="Filter by state">

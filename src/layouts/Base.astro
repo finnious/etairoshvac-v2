@@ -1,23 +1,13 @@
 ---
 import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
 import { site, mainNav, footerNav, locations, tel } from '../data/site';
 
 interface Props { title: string; description?: string; }
-const { title, description = 'Etairos HVAC® — the Mid-South’s largest HVAC manufacturers’ representative. Equipment sales, parts & wholesale, and factory-trained service for commercial, institutional and industrial buildings.' } = Astro.props;
+const { title, description } = Astro.props;
 const fullTitle = title === 'Etairos HVAC' ? 'Etairos HVAC® | Commercial HVAC Equipment, Parts & Service — Memphis & Jackson' : `${title} | Etairos HVAC®`;
 const path = Astro.url.pathname;
 const navItems = mainNav.filter((n) => n.href !== '/aaonselection/');
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'HVACBusiness',
-  name: 'Etairos HVAC',
-  url: site.url,
-  logo: new URL(site.logo, site.url).href,
-  telephone: '+1-901-345-6100',
-  sameAs: [site.facebook, site.linkedin],
-  address: { '@type': 'PostalAddress', streetAddress: '5366 Crestview Rd', addressLocality: 'Memphis', addressRegion: 'TN', postalCode: '38134', addressCountry: 'US' },
-  department: [{ '@type': 'HVACBusiness', name: 'Etairos HVAC – Mississippi', telephone: '+1-601-391-3535', address: { '@type': 'PostalAddress', streetAddress: '115 Lone Wolf Dr', addressLocality: 'Madison', addressRegion: 'MS', postalCode: '39110', addressCountry: 'US' } }],
-};
 ---
 <!doctype html>
 <html lang="en">
@@ -25,15 +15,9 @@ const schema = {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
-  <meta name="description" content={description} />
-  <link rel="canonical" href={new URL(path, site.url)} />
+  <SeoHead title={fullTitle} description={description} />
   <link rel="icon" href="/images/cropped-favicon-16x16-1-270x270.png" />
   <meta name="theme-color" content="#0c3b5d" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content={fullTitle} />
-  <meta property="og:description" content={description} />
-  <meta property="og:image" content={new URL('/images/Crane-s2.webp', site.url)} />
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </head>
 <body class="font-sans text-slate-800 bg-white antialiased" id="top">
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>

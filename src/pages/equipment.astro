@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { manufacturers, lineCards, pageHero } from '../data/site';
 ---
-<Base title="Equipment" description="Etairos HVAC represents over 30 premier HVAC manufacturers — AAON, LG, YORK/Johnson Controls, Raypak, Cambridge, Baltimore Aircoil and more.">
+<Base title="Equipment">
   <PageHero title="Equipment" eyebrow="Our line card" image={pageHero.equipment} lead="With some of the most respected names in the industry such as AAON, LG, York, Raypack and Cambridge, the depth & breadth of our equipment offerings are second to none.">
     <div class="mt-8 flex flex-wrap gap-3">
       {lineCards.map((l) => <a href={l.href} target="_blank" class="btn btn-ghost text-sm">{l.label.replace('Download our ', '')} ↓</a>)}

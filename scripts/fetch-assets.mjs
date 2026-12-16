@@ -61,7 +61,8 @@ let ok = 0, fail = 0;
 for (const a of assets) {
   const dir = a.endsWith('.pdf') ? 'public/files' : 'public/images';
   const out = join(dir, basename(a));
-  if (await exists(out)) { ok++; continue; }
+  // images are converted to .webp after download (scripts/optimize-images.py)
+  if (await exists(out) || await exists(out.replace(/\.(png|jpe?g)$/i, '.webp'))) { ok++; continue; }
   try {
     const r = await fetch(BASE + a);
     if (!r.ok) throw new Error(r.status);

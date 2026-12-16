@@ -7,6 +7,7 @@ Redesign using the same copy as the live site (shared src/data/site.ts). v1 (fin
 ```
 npm install
 npm run fetch-assets   # pulls logos, photos and PDFs from the live WP site into /public
+python3 scripts/optimize-images.py   # converts new PNG/JPGs to resized WebP + updates references
 npm run dev
 npm run deploy         # astro build && wrangler deploy
 ```
